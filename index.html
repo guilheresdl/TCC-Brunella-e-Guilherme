@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TransEscolar</title>
+  <link rel="icon" href="assets/van-face.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-frame">
+
+    <!-- HOME -->
+    <section id="home" class="screen active home-screen">
+      <div class="home-logo-area">
+        <img src="assets/logo-transescolar.svg" class="home-logo" alt="TransEscolar">
+      </div>
+
+      <div class="home-actions">
+        <button class="main-btn yellow-btn" onclick="goToLogin('Pai/Responsável')">Sou pai/responsável</button>
+        <button class="main-btn purple-btn" onclick="goToLogin('Motorista')">Sou motorista</button>
+        <button class="text-link-btn" onclick="goToLogin('Administrador')">Entrar como administrador</button>
+      </div>
+
+      <p class="site-label">www.site.com</p>
+    </section>
+
+    <!-- LOGIN -->
+    <section id="login" class="screen login-screen">
+      <div class="login-top">
+        <img src="assets/van-face.svg" class="login-icon" alt="Ícone da van">
+        <h1>Bem-vindo!</h1>
+        <p id="profileText">Entrando como usuário</p>
+      </div>
+
+      <div class="input-group">
+        <label>Usuário</label>
+        <input type="text" value="usuario@transescolar.com">
+      </div>
+
+      <div class="input-group">
+        <label>Senha</label>
+        <input type="password" value="123456">
+      </div>
+
+      <button class="main-btn yellow-btn" onclick="openDashboard()">Entrar</button>
+      <button class="secondary-btn" onclick="showScreen('home')">Voltar</button>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="screen content-screen">
+      <header class="top-header">
+        <div>
+          <span class="small-label">Perfil</span>
+          <h2 id="currentProfile">Pai/Responsável</h2>
+        </div>
+        <button class="logout-btn" onclick="logout()">Deslogar</button>
+      </header>
+
+      <div class="welcome-card">
+        <div>
+          <p class="small-label">Status do transporte</p>
+          <h3>Van em rota</h3>
+          <p>Previsão de chegada às 07:55</p>
+        </div>
+        <img src="assets/van-face.svg" alt="Ícone da van">
+      </div>
+
+      <div class="menu-grid">
+        <button class="menu-card" onclick="showScreen('aluno')">
+          <strong>Aluno</strong>
+          <span>Dados do aluno</span>
+        </button>
+
+        <button class="menu-card" onclick="showScreen('rota')">
+          <strong>Rota</strong>
+          <span>Paradas e turno</span>
+        </button>
+
+        <button class="menu-card" onclick="showScreen('veiculo')">
+          <strong>Veículo</strong>
+          <span>Van e motorista</span>
+        </button>
+
+        <button class="menu-card" onclick="showScreen('historico')">
+          <strong>Histórico</strong>
+          <span>Eventos recentes</span>
+        </button>
+
+        <button class="menu-card" onclick="showScreen('notificacoes')">
+          <strong>Notificações</strong>
+          <span>Avisos do sistema</span>
+        </button>
+
+        <button class="menu-card" onclick="showScreen('configuracoes')">
+          <strong>Configurações</strong>
+          <span>Perfil e conta</span>
+        </button>
+      </div>
+
+      <div class="info-card">
+        <h3>Resumo de hoje</h3>
+        <div class="timeline-item">
+          <b>07:10</b>
+          <span>João Pedro embarcou na parada Rua das Palmeiras.</span>
+        </div>
+        <div class="timeline-item">
+          <b>07:42</b>
+          <span>Van em deslocamento para a escola.</span>
+        </div>
+        <div class="timeline-item">
+          <b>07:55</b>
+          <span>Chegada prevista na escola.</span>
+        </div>
+      </div>
+
+      <nav class="bottom-nav">
+        <button onclick="showScreen('dashboard')">Início</button>
+        <button onclick="showScreen('historico')">Histórico</button>
+        <button onclick="showScreen('configuracoes')">Conta</button>
+      </nav>
+    </section>
+
+    <!-- ALUNO -->
+    <section id="aluno" class="screen content-screen">
+      <header class="simple-header">
+        <button class="back-btn" onclick="showScreen('dashboard')">‹</button>
+        <h2>Aluno</h2>
+        <button class="logout-btn small" onclick="logout()">Sair</button>
+      </header>
+
+      <div class="info-card">
+        <h3>João Pedro</h3>
+        <p><b>Responsável:</b> Maria Souza</p>
+        <p><b>Escola:</b> EMEF Porto Canoa</p>
+        <p><b>Rota:</b> Rota Manhã - Porto Canoa</p>
+        <p><b>Status:</b> Em deslocamento</p>
+      </div>
+
+      <div class="info-card">
+        <h3>Acompanhamento</h3>
+        <div class="step done">Embarcou às 07:10</div>
+        <div class="step active">Em rota às 07:42</div>
+        <div class="step">Chegada prevista às 07:55</div>
+      </div>
+    </section>
+
+    <!-- ROTA -->
+    <section id="rota" class="screen content-screen">
+      <header class="simple-header">
+        <button class="back-btn" onclick="showScreen('dashboard')">‹</button>
+        <h2>Rota</h2>
+        <button class="logout-btn small" onclick="logout()">Sair</button>
+      </header>
+
+      <div class="info-card">
+        <h3>Rota Manhã - Porto Canoa</h3>
+        <p><b>Turno:</b> Manhã</p>
+        <p><b>Motorista:</b> Carlos Almeida</p>
+        <p><b>Veículo:</b> Van Escolar 01</p>
+      </div>
+
+      <div class="info-card">
+        <h3>Paradas</h3>
+        <ol class="stop-list">
+          <li>Rua das Palmeiras</li>
+          <li>Praça Central</li>
+          <li>Av. Principal</li>
+          <li>EMEF Porto Canoa</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- VEICULO -->
+    <section id="veiculo" class="screen content-screen">
+      <header class="simple-header">
+        <button class="back-btn" onclick="showScreen('dashboard')">‹</button>
+        <h2>Veículo</h2>
+        <button class="logout-btn small" onclick="logout()">Sair</button>
+      </header>
+
+      <div class="info-card">
+        <h3>Van Escolar 01</h3>
+        <p><b>Placa:</b> ABC-1D23</p>
+        <p><b>Modelo:</b> Van Escolar</p>
+        <p><b>Capacidade:</b> 15 alunos</p>
+      </div>
+
+      <div class="info-card">
+        <h3>Motorista</h3>
+        <p><b>Nome:</b> Carlos Almeida</p>
+        <p><b>CNH:</b> 12345678900</p>
+        <p><b>Validade:</b> 10/12/2027</p>
+      </div>
+    </section>
+
+    <!-- HISTORICO -->
+    <section id="historico" class="screen content-screen">
+      <header class="simple-header">
+        <button class="back-btn" onclick="showScreen('dashboard')">‹</button>
+        <h2>Histórico</h2>
+        <button class="logout-btn small" onclick="logout()">Sair</button>
+      </header>
+
+      <div class="info-card">
+        <h3>Eventos recentes</h3>
+        <div class="timeline-item"><b>07:05</b><span>Motorista iniciou a rota.</span></div>
+        <div class="timeline-item"><b>07:10</b><span>Aluno embarcou.</span></div>
+        <div class="timeline-item"><b>07:42</b><span>Van em deslocamento.</span></div>
+        <div class="timeline-item"><b>07:46</b><span>Trânsito intenso informado.</span></div>
+      </div>
+    </section>
+
+    <!-- NOTIFICACOES -->
+    <section id="notificacoes" class="screen content-screen">
+      <header class="simple-header">
+        <button class="back-btn" onclick="showScreen('dashboard')">‹</button>
+        <h2>Notificações</h2>
+        <button class="logout-btn small" onclick="logout()">Sair</button>
+      </header>
+
+      <div class="info-card">
+        <h3>Avisos</h3>
+        <p>• Saída da van confirmada.</p>
+        <p>• Previsão de chegada atualizada.</p>
+        <p>• Não há novas ocorrências no momento.</p>
+      </div>
+    </section>
+
+    <!-- CONFIGURACOES -->
+    <section id="configuracoes" class="screen content-screen">
+      <header class="simple-header">
+        <button class="back-btn" onclick="showScreen('dashboard')">‹</button>
+        <h2>Configurações</h2>
+        <button class="logout-btn small" onclick="logout()">Sair</button>
+      </header>
+
+      <div class="info-card">
+        <h3>Conta</h3>
+        <p><b>Usuário:</b> usuario@transescolar.com</p>
+        <p><b>Perfil:</b> <span id="configProfile">Pai/Responsável</span></p>
+      </div>
+
+      <div class="info-card">
+        <h3>Opções</h3>
+        <button class="option-btn">Alterar senha</button>
+        <button class="option-btn">Editar perfil</button>
+        <button class="option-btn">Ajuda</button>
+        <button class="option-btn danger" onclick="logout()">Deslogar</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
